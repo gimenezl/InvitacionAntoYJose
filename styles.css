@@ -938,6 +938,10 @@ footer made-by {
     color: var(--accent-color);
 }
 
+footer made-by::part(name) {
+    pointer-events: none;
+}
+
 footer made-by > a {
     display: inline-flex;
     align-items: center;
