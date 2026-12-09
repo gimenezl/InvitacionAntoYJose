@@ -917,12 +917,35 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* ─── FOOTER ─── */
 footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
     padding: 1.5rem 1rem;
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
     text-align: center;
     font-size: 0.8rem;
     color: #999;
     margin-bottom: 0;
+}
+
+footer made-by {
+    --made-by-font: var(--font-sans);
+    --made-by-size: max(12px, 0.8rem);
+    --made-by-color: var(--accent-color);
+    --made-by-target: 44px;
+    color: var(--accent-color);
+}
+
+footer made-by::part(name) {
+    pointer-events: none;
+}
+
+footer made-by > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--made-by-target);
 }
 
 .white-heart {
@@ -937,6 +960,11 @@ footer {
 
 /* ─── Tablets y pantallas medianas (600px+) ─── */
 @media (min-width: 600px) {
+    footer {
+        flex-direction: row;
+        gap: 1rem;
+    }
+
     .ampersand {
         flex-basis: auto;
     }
